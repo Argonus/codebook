@@ -8,16 +8,17 @@ ORIGINAL = HERE.parent / 'optimization.py'
 
 
 def run_solution():
-    from optimization import TspProblem, OptimizationProblem  # noqa: F401
+    from optimization import TspProblem, KnapsackProblem
     buf = io.StringIO()
     with redirect_stdout(buf):
-        TspProblem().run()
+        for problem in (TspProblem(), KnapsackProblem()):
+            problem.run()
     return buf.getvalue().strip()
 
 
 def original_output():
     out = subprocess.run([sys.executable, str(ORIGINAL)], capture_output=True, text=True)
-    return out.stdout.strip().splitlines()[0]
+    return out.stdout.strip()
 
 
 def test_abc_cannot_be_instantiated():
@@ -29,11 +30,11 @@ def test_abc_cannot_be_instantiated():
     raise AssertionError('OptimizationProblem should be abstract')
 
 
-def test_tsp_line_matches_original():
+def test_full_output_matches_original():
     assert run_solution() == original_output()
 
 
 if __name__ == '__main__':
     test_abc_cannot_be_instantiated()
-    test_tsp_line_matches_original()
+    test_full_output_matches_original()
     print('OK')

@@ -54,6 +54,32 @@ class TspProblem(OptimizationProblem):
         print('TSP: greedy algorithm produced route {} of length equal to {}'.format(solution[0], solution[1]))
 
 
+class KnapsackProblem(OptimizationProblem):
+    """Knapsack problem solved with a greedy algorithm."""
+
+    def get_data(self):
+        b, a, c = 10, [2, 5, 6, 5], [3, 9, 12, 8]
+        return b, a, c
+
+    def solve(self, d):
+        from operator import itemgetter
+        n = len(d[1])
+        b, a, c = d
+        profit, cost = 0, 0
+        subset = []
+        projects = [(i, c[i] / a[i]) for i in range(n)]
+        projects = sorted(projects, key=itemgetter(1), reverse=True)
+        for project in projects:
+            if cost + a[project[0]] <= b:
+                cost += a[project[0]]
+                profit += c[project[0]]
+                subset.append(project[0] + 1)
+        return subset, profit
+
+    def show_solution(self, solution):
+        print('Knapsack: greedy algorithm produced: subset {} with profit equal to {}'.format(solution[0], solution[1]))
+
+
 if __name__ == '__main__':
-    for problem in (TspProblem(),):
+    for problem in (TspProblem(), KnapsackProblem()):
         problem.run()
