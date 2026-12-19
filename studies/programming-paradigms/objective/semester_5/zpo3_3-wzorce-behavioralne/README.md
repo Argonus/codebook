@@ -80,6 +80,10 @@ classDiagram
     OptimizationProblem <|-- KnapsackProblem
 ```
 
+Te same diagramy jako gotowe pliki do zajęć:
+[`solution/uml-class-diagram.svg`](solution/uml-class-diagram.svg) (wektorowy)
+i [`solution/uml-class-diagram.png`](solution/uml-class-diagram.png) (rasterowy, np. do sprawozdania).
+
 `OptimizationProblem` to abstrakcyjna klasa bazowa (`abc.ABC`); `run()` ma
 ustaloną sekwencję `data = get_data()`, `s = solve(data)`, `show_solution(s)`.
 Kroki przekazują sobie dane przez parametry, a `get_data()` zawsze buduje
