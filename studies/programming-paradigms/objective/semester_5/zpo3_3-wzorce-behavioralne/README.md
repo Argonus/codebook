@@ -81,8 +81,9 @@ classDiagram
 ```
 
 Te same diagramy jako gotowe pliki do zajęć:
-[`solution/uml-class-diagram.svg`](solution/uml-class-diagram.svg) (wektorowy)
-i [`solution/uml-class-diagram.png`](solution/uml-class-diagram.png) (rasterowy, np. do sprawozdania).
+[`solution/uml-class-diagram.svg`](solution/uml-class-diagram.svg) (wektorowy),
+[`solution/uml-class-diagram.png`](solution/uml-class-diagram.png) (rasterowy)
+i [`solution/uml-class-diagram.pdf`](solution/uml-class-diagram.pdf) (PDF do wydruków/sprawozdania).
 
 `OptimizationProblem` to abstrakcyjna klasa bazowa (`abc.ABC`); `run()` ma
 ustaloną sekwencję `data = get_data()`, `s = solve(data)`, `show_solution(s)`.
